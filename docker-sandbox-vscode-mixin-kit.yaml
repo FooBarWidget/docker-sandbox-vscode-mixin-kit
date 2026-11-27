@@ -1,0 +1,46 @@
+# syntax=docker/sandbox-kit:3
+
+schemaVersion: "3"
+kind: mixin
+
+displayName: VSCode
+description: VSCode
+
+provides:
+  - "vscode@0"
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@2
+    config:
+      install:
+        allow:
+          - hosts:
+              - deb.debian.org:443
+            methods:
+              - GET
+          - hosts:
+              - dhi.io:443
+            methods:
+              - GET
+            paths:
+              - "/deb/**"
+
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - description: Install VSCode mixin
+          user: "0"
+          command: |
+            set -exo pipefail
+
+            export DEBIAN_FRONTEND=noninteractive
+
+            curl --fail-with-body --location --show-error --retry 3 \
+              https://packages.microsoft.com/keys/microsoft.asc \
+              --output /usr/share/keyrings/microsoft-vscode.asc
+            ln -s /usr/local/share/vscode-mixin-kit/vscode.sources /etc/apt/sources.list.d/vscode.sources
+            apt update -y
+            apt install -y code
+
+            # Base image has no ld.so.cache, but some apps, such as VSCode, rely on it
+            ldconfig
