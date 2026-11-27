@@ -6,6 +6,11 @@ kind: mixin
 displayName: VSCode
 description: VSCode
 
+args:
+  port:
+    default: "4200"
+    pattern: "^[0-9]+$"
+
 provides:
   - "vscode@0"
 
@@ -16,6 +21,7 @@ capabilities:
         allow:
           - hosts:
               - deb.debian.org:443
+              - packages.microsoft.com:443
             methods:
               - GET
           - hosts:
@@ -24,6 +30,22 @@ capabilities:
               - GET
             paths:
               - "/deb/**"
+
+      runtime:
+        allow:
+          - update.code.visualstudio.com:443
+          - vscode.download.prss.microsoft.com:443
+          - packages.microsoft.com:443
+          - "*.rel.tunnels.api.visualstudio.com:443"
+          - "*.devtunnels.ms:443"
+          - login.microsoftonline.com:443
+          - ms-vscode.vscode-unpkg.net:443
+          - "*.vscode-cdn.net:443"
+
+  - type: com.docker.sandbox/port@1
+    config:
+      name: vscode
+      container: ${{ kit.args.port }}
 
   - type: com.docker.sandbox/lifecycle@1
     config:
