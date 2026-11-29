@@ -41,6 +41,8 @@ capabilities:
           - login.microsoftonline.com:443
           - ms-vscode.vscode-unpkg.net:443
           - "*.vscode-cdn.net:443"
+          - typescriptteam.gallery.vsassets.io:443
+          - typescriptteam.gallerycdn.vsassets.io:443
 
   - type: com.docker.sandbox/port@1
     config:
