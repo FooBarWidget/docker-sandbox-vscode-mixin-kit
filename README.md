@@ -16,8 +16,8 @@ Then in your `sbxenv.yaml`:
 
 ```yaml
 kits:
-  # Replace 'v1.0.0' with the latest Git tag
-  - source: "git+https://github.com/FooBarWidget/docker-sandbox-vscode-mixin-kit.git#ref=v1.0.0"
+  # Replace 'v1.1.0' with the latest Git tag
+  - source: "git+https://github.com/FooBarWidget/docker-sandbox-vscode-mixin-kit.git#ref=v1.1.0"
     args:
       port: 4200 # is also the default
 ```
